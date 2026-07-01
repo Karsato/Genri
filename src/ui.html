@@ -404,6 +404,7 @@
                     <div class="preset-badge" onclick="loadPreset('sum')">Sum Example (42)</div>
                     <div class="preset-badge" onclick="loadPreset('complex')">Complex Math (60)</div>
                     <div class="preset-badge" onclick="loadPreset('zero')">Zero Register Test</div>
+                    <div class="preset-badge" onclick="loadPreset('loop')">Loop Example (55)</div>
                 </div>
                 <textarea id="code-editor" spellcheck="false"></textarea>
                 <div class="actions">
@@ -464,7 +465,8 @@
         const PRESETS = {
             sum: `# Mini programa de prueba RISC-V para Genri\nli a0, 15\nli a1, 27\nadd a0, a0, a1\nret`,
             complex: `# Suma compleja de registros\nli a0, 10\nli a1, 20\nli a2, 30\nadd a0, a0, a1 # a0 = 30\nadd a0, a0, a2 # a0 = 60\nret`,
-            zero: `# Test del registro x0 (de solo lectura)\nli a0, 10\nli x0, 50      # Escritura ignorada\nli a1, 5\nadd a0, a0, a1 # a0 = 15\nadd a0, a0, x0 # a0 = 15 + 0\nret`
+            zero: `# Test del registro x0 (de solo lectura)\nli a0, 10\nli x0, 50      # Escritura ignorada\nli a1, 5\nadd a0, a0, a1 # a0 = 15\nadd a0, a0, x0 # a0 = 15 + 0\nret`,
+            loop: `# Bucle para calcular la suma de 1 a 10 (Triangular de 10 = 55)\nli a0, 0       # a0 = acumulador\nli a1, 10      # a1 = contador\n\nloop:\nadd a0, a0, a1 # a0 = a0 + a1\naddi a1, a1, -1 # a1 = a1 - 1\nbne a1, zero, loop # si a1 != 0, repetir\nret`
         };
 
         let embeddedCode = "";

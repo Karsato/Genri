@@ -1,0 +1,46 @@
+# TestSuite de Verificación RV32I Core para Genri
+# Cada prueba guarda su resultado en un registro. Al final, verificamos
+# todos los resultados sumándolos en a0.
+
+# 1. Test de bucles y condicionales (Triangular de 10)
+# Esperado: 55 (0x37)
+li t0, 0       # t0 = acumulador
+li t1, 10      # t1 = contador
+loop_sum:
+add t0, t0, t1
+addi t1, t1, -1
+bne t1, zero, loop_sum
+# t0 contiene 55
+
+# 2. Test de operaciones lógicas y desplazamientos
+# Esperado: 12 (0xc)
+li t2, 3       # t2 = 3
+slli t2, t2, 2 # t2 = 3 << 2 = 12
+# t2 contiene 12
+
+# 3. Test de accesos a memoria (sw / lw en pila)
+# Reservamos espacio en la pila moviendo sp, escribimos y leemos
+# Esperado: 99
+addi sp, sp, -16 # reserva 16 bytes
+li a3, 99
+sw a3, 8(sp)     # guarda 99 en offset 8
+li a4, 0         # limpia a4
+lw a4, 8(sp)     # recupera 99 en a4
+addi sp, sp, 16  # libera la pila
+# a4 contiene 99
+
+# 4. Test de comparaciones (slt)
+# Esperado: 1
+li a5, 10
+li a6, 20
+slt a2, a5, a6  # a2 = (10 < 20) ? 1 : 0 = 1
+# a2 contiene 1
+
+# Sumamos todos los resultados de las subpruebas en a0 para el exit status
+# a0 = t0 (55) + t2 (12) + a4 (99) + a2 (1) = 167 (0xa7)
+li a0, 0
+add a0, a0, t0  # +55
+add a0, a0, t2  # +12
+add a0, a0, a4  # +99
+add a0, a0, a2  # +1
+ret
