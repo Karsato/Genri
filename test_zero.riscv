@@ -1,0 +1,7 @@
+# Test zero register write ignore
+li a0, 10
+li x0, 50      # should be ignored
+li a1, 5
+add a0, a0, a1 # a0 = 10 + 5 = 15
+add a0, a0, x0 # a0 = 15 + 0 = 15 (since x0 is always 0)
+ret
